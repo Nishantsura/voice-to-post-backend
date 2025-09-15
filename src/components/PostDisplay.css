@@ -1,0 +1,467 @@
+/**
+ * PostDisplay Component Styles
+ * 
+ * Clean, professional layout for displaying:
+ * - Generated posts with character counts
+ * - Emotion analysis with visual indicators
+ * - Copy and share functionality
+ * - Platform-specific formatting
+ * - Responsive design for mobile
+ */
+
+.post-display {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e9ecef;
+}
+
+/* Header */
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f8f9fa;
+}
+
+.post-header h2 {
+  margin: 0;
+  color: #333;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.post-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Post Content */
+.post-content {
+  margin-bottom: 2rem;
+}
+
+.post-text h3 {
+  margin: 0 0 1rem 0;
+  color: #555;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.post-text-content {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 1.5rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 1rem;
+  min-height: 100px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Character Count */
+.character-count {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.count {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.count.good {
+  color: #4CAF50;
+}
+
+.count.warning {
+  color: #FF9800;
+}
+
+.platform-indicators {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.indicator {
+  font-size: 0.9rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+}
+
+.indicator.good {
+  color: #4CAF50;
+  background: #e8f5e8;
+  border-color: #4CAF50;
+}
+
+.indicator.warning {
+  color: #FF9800;
+  background: #fff3e0;
+  border-color: #FF9800;
+}
+
+/* Action Buttons */
+.post-actions-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-primary.copied {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  box-shadow: 0 4px 16px rgba(76, 175, 80, 0.3);
+}
+
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.share-buttons {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.btn-share {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 2px solid;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.btn-share.linkedin {
+  border-color: #0077b5;
+  color: #0077b5;
+}
+
+.btn-share.linkedin:hover {
+  background: #0077b5;
+  color: white;
+  transform: translateY(-1px);
+}
+
+.btn-share.twitter {
+  border-color: #1da1f2;
+  color: #1da1f2;
+}
+
+.btn-share.twitter:hover {
+  background: #1da1f2;
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* Secondary Buttons */
+.btn-secondary {
+  background: #f8f9fa;
+  color: #555;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: #e9ecef;
+  border-color: #dee2e6;
+}
+
+.btn-secondary.small {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+}
+
+.btn-toggle {
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 0.25rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.btn-toggle:hover {
+  background: #f8f9fa;
+  color: #333;
+}
+
+/* Emotion Analysis */
+.emotion-analysis {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border: 1px solid #e9ecef;
+}
+
+.emotion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.emotion-header h3 {
+  margin: 0;
+  color: #555;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.emotion-summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.emotion-badge {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: capitalize;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.confidence {
+  color: #666;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.emotion-description {
+  color: #555;
+  line-height: 1.5;
+  margin: 0 0 1rem 0;
+  font-style: italic;
+}
+
+.emotion-details {
+  border-top: 1px solid #e9ecef;
+  padding-top: 1rem;
+}
+
+.recommendations h4 {
+  margin: 0 0 0.5rem 0;
+  color: #555;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.recommendations ul {
+  margin: 0;
+  padding-left: 1.5rem;
+  color: #666;
+}
+
+.recommendations li {
+  margin-bottom: 0.25rem;
+  line-height: 1.4;
+}
+
+/* Original Transcription */
+.original-transcription {
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.original-transcription h3 {
+  margin: 0 0 1rem 0;
+  color: #555;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.transcription-content {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 1rem;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  font-style: italic;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Post Statistics */
+.post-stats {
+  display: flex;
+  justify-content: space-around;
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1px solid #e9ecef;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #666;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 1.2rem;
+  color: #333;
+  font-weight: 700;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+  .post-display {
+    padding: 1rem;
+    margin: 0 0.5rem;
+  }
+  
+  .post-header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+  
+  .post-actions {
+    justify-content: center;
+  }
+  
+  .post-text-content {
+    padding: 1rem;
+    font-size: 1rem;
+  }
+  
+  .share-buttons {
+    flex-direction: column;
+  }
+  
+  .platform-indicators {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .post-stats {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .stat {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 480px) {
+  .post-display {
+    padding: 0.75rem;
+    margin: 0 0.25rem;
+  }
+  
+  .post-header h2 {
+    font-size: 1.3rem;
+  }
+  
+  .post-text-content {
+    padding: 0.75rem;
+    font-size: 0.95rem;
+  }
+  
+  .btn-primary {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+  }
+  
+  .emotion-analysis,
+  .original-transcription {
+    padding: 1rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary,
+  .btn-share,
+  .btn-secondary {
+    transition: none;
+  }
+  
+  .btn-primary:hover:not(:disabled),
+  .btn-share:hover {
+    transform: none;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .post-display {
+    border: 2px solid #000;
+  }
+  
+  .post-text-content,
+  .transcription-content {
+    border: 2px solid #000;
+  }
+  
+  .emotion-badge {
+    border: 2px solid #000;
+  }
+}

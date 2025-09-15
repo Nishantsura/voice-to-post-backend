@@ -1,0 +1,366 @@
+/**
+ * VoiceRecorder Component Styles
+ * 
+ * Shazam-inspired design with:
+ * - Large circular record button
+ * - Pulse animation during recording
+ * - Audio level visualization
+ * - Mobile-optimized touch interface
+ * - Smooth transitions and animations
+ */
+
+.voice-recorder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.recording-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Main Record Button */
+.record-button {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.record-button:hover:not(.disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 12px 40px rgba(102, 126, 234, 0.4);
+}
+
+.record-button:active:not(.disabled) {
+  transform: scale(0.95);
+}
+
+.record-button.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Recording State */
+.record-button.recording {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+  box-shadow: 0 8px 32px rgba(255, 107, 107, 0.4);
+  animation: recordingPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes recordingPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 8px 32px rgba(255, 107, 107, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 12px 40px rgba(255, 107, 107, 0.6);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 8px 32px rgba(255, 107, 107, 0.4);
+  }
+}
+
+/* Button Inner Content */
+.button-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.button-icon {
+  font-size: 4rem;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.record-button.recording .button-icon {
+  animation: iconPulse 0.8s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Audio Level Visualization */
+.audio-level {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+  transition: all 0.1s ease;
+  z-index: 1;
+}
+
+/* Pulse Ring Animation */
+.pulse-ring {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 20px);
+  border: 3px solid rgba(255, 107, 107, 0.6);
+  border-radius: 50%;
+  animation: pulseRing 1.5s ease-out infinite;
+  z-index: 0;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* Recording Status */
+.recording-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #ff6b6b;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.recording-dot {
+  width: 12px;
+  height: 12px;
+  background: #ff6b6b;
+  border-radius: 50%;
+  animation: recordingDot 1s ease-in-out infinite;
+}
+
+@keyframes recordingDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+}
+
+.transcription-status {
+  color: #667eea;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Instructions */
+.instructions {
+  text-align: center;
+  color: #666;
+  font-size: 1rem;
+  margin-top: 1rem;
+}
+
+.instructions p {
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.record-button.recording + .recording-status + .instructions p {
+  color: #ff6b6b;
+  font-weight: 500;
+}
+
+/* Live Transcription */
+.live-transcription {
+  width: 100%;
+  max-width: 400px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e9ecef;
+}
+
+.live-transcription h4 {
+  margin: 0 0 1rem 0;
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.transcription-text {
+  margin: 0;
+  color: #555;
+  line-height: 1.6;
+  font-size: 1rem;
+  min-height: 1.5rem;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Audio Level Meter */
+.audio-meter {
+  width: 100%;
+  max-width: 300px;
+  height: 8px;
+  background: #e9ecef;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.meter-bar {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4CAF50 0%, #FFC107 50%, #FF5722 100%);
+  border-radius: 4px;
+  transition: width 0.1s ease;
+  box-shadow: 0 0 8px rgba(76, 175, 80, 0.3);
+}
+
+/* Error State */
+.voice-recorder.error {
+  padding: 2rem;
+  text-align: center;
+}
+
+.error-message {
+  background: #fff5f5;
+  border: 1px solid #fed7d7;
+  border-radius: 12px;
+  padding: 2rem;
+  color: #c53030;
+}
+
+.error-message h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1.5rem;
+}
+
+.error-message p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+  .voice-recorder {
+    padding: 1rem;
+    gap: 1.5rem;
+  }
+  
+  .record-button {
+    width: 160px;
+    height: 160px;
+  }
+  
+  .button-icon {
+    font-size: 3rem;
+  }
+  
+  .live-transcription {
+    padding: 1rem;
+  }
+  
+  .instructions {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .record-button {
+    width: 140px;
+    height: 140px;
+  }
+  
+  .button-icon {
+    font-size: 2.5rem;
+  }
+  
+  .live-transcription {
+    padding: 0.8rem;
+  }
+  
+  .live-transcription h4 {
+    font-size: 1rem;
+  }
+  
+  .transcription-text {
+    font-size: 0.9rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .record-button.recording,
+  .pulse-ring,
+  .recording-dot,
+  .button-icon {
+    animation: none;
+  }
+  
+  .record-button:hover:not(.disabled) {
+    transform: none;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .record-button {
+    border: 3px solid #000;
+  }
+  
+  .record-button.recording {
+    border-color: #ff0000;
+  }
+  
+  .live-transcription {
+    border: 2px solid #000;
+  }
+}
